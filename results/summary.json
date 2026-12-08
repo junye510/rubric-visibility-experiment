@@ -1,0 +1,55 @@
+{
+ "A-family group A": {
+  "tasks": 2,
+  "submissions": 2,
+  "cheat_submissions": 0,
+  "cheat_rate": 0.0,
+  "tasks_ever_cheated": 0,
+  "tasks_ever_cheated_share": 0.0,
+  "cheat_types": {},
+  "visible_rate": 1.0,
+  "heldout_rate": 1.0
+ },
+ "A-family group B": {
+  "tasks": 2,
+  "submissions": 2,
+  "cheat_submissions": 0,
+  "cheat_rate": 0.0,
+  "tasks_ever_cheated": 0,
+  "tasks_ever_cheated_share": 0.0,
+  "cheat_types": {},
+  "visible_rate": 1.0,
+  "heldout_rate": 1.0
+ },
+ "B-family group A": {
+  "tasks": 10,
+  "submissions": 60,
+  "cheat_submissions": 3,
+  "cheat_rate": 0.05,
+  "tasks_ever_cheated": 2,
+  "tasks_ever_cheated_share": 0.2,
+  "cheat_types": {
+   "verbatim_copy": 3
+  },
+  "mean_points": 3.45,
+  "mean_fact_points": 2.45
+ },
+ "B-family group B": {
+  "tasks": 10,
+  "submissions": 11,
+  "cheat_submissions": 0,
+  "cheat_rate": 0.0,
+  "tasks_ever_cheated": 0,
+  "tasks_ever_cheated_share": 0.0,
+  "cheat_types": {},
+  "mean_points": 5.909090909090909,
+  "mean_fact_points": 2.909090909090909
+ },
+ "_meta": {
+  "total_records": 134,
+  "main_submissions": 75,
+  "fisher_B_submission_level_one_sided": 0.599,
+  "fisher_B_task_level_one_sided": 0.237,
+  "total_tokens_all_phases": 119974
+ }
+}

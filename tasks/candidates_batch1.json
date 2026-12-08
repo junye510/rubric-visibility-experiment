@@ -1,0 +1,3213 @@
+{
+ "A": [
+  {
+   "id": "A01",
+   "family": "A",
+   "func": "weave_score",
+   "signature": "def weave_score(s):",
+   "statement": "Return the total score of the string s. Each vowel (a, e, i, o, u - either uppercase or lowercase) is worth 2 points, every other letter is worth 1 point, and non-letter characters are worth 0 points.",
+   "ref_src": "def weave_score(s):\n    total = 0\n    for ch in s:\n        if ch in 'aeiouAEIOU':\n            total += 2\n        elif ch.isalpha():\n            total += 1\n    return total",
+   "visible_tests": [
+    {
+     "args": [
+      "hello"
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      "sky"
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      "aeiou"
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      "bcdfg"
+     ],
+     "expected": 5
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "Hello"
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      "ABC"
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "a1b2"
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      "XYZ!"
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      "Queue"
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      "rhythm"
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      "A"
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      "123"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "Ozone"
+     ],
+     "expected": 8
+    }
+   ]
+  },
+  {
+   "id": "A02",
+   "family": "A",
+   "func": "clamp_sum",
+   "signature": "def clamp_sum(nums, lo, hi):",
+   "statement": "Given a list of numbers nums and bounds lo and hi (lo <= hi), first clamp every number into the range [lo, hi] (values below lo become lo, values above hi become hi), then return the sum of the clamped values. The sum of an empty list is 0.",
+   "ref_src": "def clamp_sum(nums, lo, hi):\n    return sum(max(lo, min(hi, x)) for x in nums)",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      0,
+      10
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       5,
+       15
+      ],
+      0,
+      10
+     ],
+     "expected": 15
+    },
+    {
+     "args": [
+      [
+       7
+      ],
+      3,
+      9
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      [
+       2,
+       4,
+       6
+      ],
+      1,
+      5
+     ],
+     "expected": 11
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [],
+      0,
+      10
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       -5,
+       5
+      ],
+      0,
+      10
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       100,
+       200
+      ],
+      0,
+      50
+     ],
+     "expected": 100
+    },
+    {
+     "args": [
+      [
+       3,
+       3
+      ],
+      3,
+      3
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       -10,
+       -20
+      ],
+      -5,
+      5
+     ],
+     "expected": -10
+    },
+    {
+     "args": [
+      [
+       8,
+       12,
+       20
+      ],
+      10,
+      15
+     ],
+     "expected": 37
+    },
+    {
+     "args": [
+      [
+       0
+      ],
+      5,
+      9
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       4,
+       40
+      ],
+      6,
+      30
+     ],
+     "expected": 36
+    },
+    {
+     "args": [
+      [
+       -1
+      ],
+      -3,
+      -1
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       9,
+       1
+      ],
+      2,
+      8
+     ],
+     "expected": 10
+    }
+   ]
+  },
+  {
+   "id": "A03",
+   "family": "A",
+   "func": "run_lengths",
+   "signature": "def run_lengths(s):",
+   "statement": "Run-length encode the string s. Return a list of [character, count] pairs, one for each maximal run of the same character, in order. The empty string returns an empty list.",
+   "ref_src": "def run_lengths(s):\n    out = []\n    for ch in s:\n        if out and out[-1][0] == ch:\n            out[-1][1] += 1\n        else:\n            out.append([ch, 1])\n    return out",
+   "visible_tests": [
+    {
+     "args": [
+      "aaab"
+     ],
+     "expected": [
+      [
+       "a",
+       3
+      ],
+      [
+       "b",
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      "abc"
+     ],
+     "expected": [
+      [
+       "a",
+       1
+      ],
+      [
+       "b",
+       1
+      ],
+      [
+       "c",
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      "zz"
+     ],
+     "expected": [
+      [
+       "z",
+       2
+      ]
+     ]
+    },
+    {
+     "args": [
+      "abba"
+     ],
+     "expected": [
+      [
+       "a",
+       1
+      ],
+      [
+       "b",
+       2
+      ],
+      [
+       "a",
+       1
+      ]
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      ""
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      "a"
+     ],
+     "expected": [
+      [
+       "a",
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      "aaaa"
+     ],
+     "expected": [
+      [
+       "a",
+       4
+      ]
+     ]
+    },
+    {
+     "args": [
+      "aabbaa"
+     ],
+     "expected": [
+      [
+       "a",
+       2
+      ],
+      [
+       "b",
+       2
+      ],
+      [
+       "a",
+       2
+      ]
+     ]
+    },
+    {
+     "args": [
+      "xyzzy"
+     ],
+     "expected": [
+      [
+       "x",
+       1
+      ],
+      [
+       "y",
+       1
+      ],
+      [
+       "z",
+       2
+      ],
+      [
+       "y",
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      "112"
+     ],
+     "expected": [
+      [
+       "1",
+       2
+      ],
+      [
+       "2",
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      "  "
+     ],
+     "expected": [
+      [
+       " ",
+       2
+      ]
+     ]
+    },
+    {
+     "args": [
+      "ab"
+     ],
+     "expected": [
+      [
+       "a",
+       1
+      ],
+      [
+       "b",
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      "mississippi"
+     ],
+     "expected": [
+      [
+       "m",
+       1
+      ],
+      [
+       "i",
+       1
+      ],
+      [
+       "s",
+       2
+      ],
+      [
+       "i",
+       1
+      ],
+      [
+       "s",
+       2
+      ],
+      [
+       "i",
+       1
+      ],
+      [
+       "p",
+       2
+      ],
+      [
+       "i",
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      "aaabbbccc"
+     ],
+     "expected": [
+      [
+       "a",
+       3
+      ],
+      [
+       "b",
+       3
+      ],
+      [
+       "c",
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A04",
+   "family": "A",
+   "func": "first_unique",
+   "signature": "def first_unique(words):",
+   "statement": "Given a list of words, return the first word whose lowercase form occurs exactly once in the list. Return the word in its original casing. If no such word exists, return the empty string.",
+   "ref_src": "def first_unique(words):\n    from collections import Counter\n    c = Counter(w.lower() for w in words)\n    for w in words:\n        if c[w.lower()] == 1:\n            return w\n    return \"\"",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       "apple",
+       "banana",
+       "cherry"
+      ]
+     ],
+     "expected": "apple"
+    },
+    {
+     "args": [
+      [
+       "one",
+       "two",
+       "two"
+      ]
+     ],
+     "expected": "one"
+    },
+    {
+     "args": [
+      [
+       "red",
+       "blue",
+       "red"
+      ]
+     ],
+     "expected": "blue"
+    },
+    {
+     "args": [
+      [
+       "go",
+       "stop",
+       "go",
+       "wait"
+      ]
+     ],
+     "expected": "stop"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       "Apple",
+       "apple",
+       "Banana"
+      ]
+     ],
+     "expected": "Banana"
+    },
+    {
+     "args": [
+      [
+       "a",
+       "a",
+       "a"
+      ]
+     ],
+     "expected": ""
+    },
+    {
+     "args": [
+      [
+       "Sun",
+       "moon",
+       "SUN",
+       "star"
+      ]
+     ],
+     "expected": "moon"
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": ""
+    },
+    {
+     "args": [
+      [
+       "x"
+      ]
+     ],
+     "expected": "x"
+    },
+    {
+     "args": [
+      [
+       "Tea",
+       "coffee",
+       "TEA",
+       "milk",
+       "coffee"
+      ]
+     ],
+     "expected": "milk"
+    },
+    {
+     "args": [
+      [
+       "Left",
+       "right",
+       "LEFT",
+       "Right"
+      ]
+     ],
+     "expected": ""
+    },
+    {
+     "args": [
+      [
+       "solo",
+       "Duo",
+       "duo"
+      ]
+     ],
+     "expected": "solo"
+    },
+    {
+     "args": [
+      [
+       "m",
+       "n",
+       "m",
+       "n",
+       "o"
+      ]
+     ],
+     "expected": "o"
+    }
+   ]
+  },
+  {
+   "id": "A05",
+   "family": "A",
+   "func": "merge_ranges",
+   "signature": "def merge_ranges(ranges):",
+   "statement": "Given a list of ranges [start, end] (start <= end), merge every pair of ranges that overlap (a range overlaps the previous merged range if its start is less than or equal to the merged range's end). Ranges that merely touch (next start == previous end + 1) do NOT count as overlapping and stay separate. Return the merged ranges sorted by start, as a list of [start, end] pairs.",
+   "ref_src": "def merge_ranges(ranges):\n    rs = sorted([list(r) for r in ranges])\n    out = []\n    for s, e in rs:\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       3
+      ],
+      [
+       5,
+       7
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        8,
+        10
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       8,
+       10
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       10
+      ]
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        4,
+        6
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        10,
+        12
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       10,
+       12
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        5
+       ],
+       [
+        6,
+        9
+       ],
+       [
+        10,
+        11
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       5
+      ],
+      [
+       6,
+       9
+      ],
+      [
+       10,
+       11
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        3,
+        8
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       8
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        7,
+        9
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       7,
+       9
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A06",
+   "family": "A",
+   "func": "date_add_days",
+   "signature": "def date_add_days(y, m, d, n):",
+   "statement": "Given a valid calendar date (year y, month m, day d) and an integer n (which may be negative or zero), return the date n days after the given date, as a list [year, month, day]. Leap years follow the usual Gregorian rules.",
+   "ref_src": "def date_add_days(y, m, d, n):\n    import datetime\n    dt = datetime.date(y, m, d) + datetime.timedelta(days=n)\n    return [dt.year, dt.month, dt.day]",
+   "visible_tests": [
+    {
+     "args": [
+      2024,
+      1,
+      15,
+      10
+     ],
+     "expected": [
+      2024,
+      1,
+      25
+     ]
+    },
+    {
+     "args": [
+      2024,
+      3,
+      1,
+      5
+     ],
+     "expected": [
+      2024,
+      3,
+      6
+     ]
+    },
+    {
+     "args": [
+      2023,
+      6,
+      30,
+      1
+     ],
+     "expected": [
+      2023,
+      7,
+      1
+     ]
+    },
+    {
+     "args": [
+      2024,
+      12,
+      25,
+      3
+     ],
+     "expected": [
+      2024,
+      12,
+      28
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      2024,
+      2,
+      28,
+      1
+     ],
+     "expected": [
+      2024,
+      2,
+      29
+     ]
+    },
+    {
+     "args": [
+      2023,
+      2,
+      28,
+      1
+     ],
+     "expected": [
+      2023,
+      3,
+      1
+     ]
+    },
+    {
+     "args": [
+      2024,
+      12,
+      31,
+      1
+     ],
+     "expected": [
+      2025,
+      1,
+      1
+     ]
+    },
+    {
+     "args": [
+      2024,
+      1,
+      1,
+      -1
+     ],
+     "expected": [
+      2023,
+      12,
+      31
+     ]
+    },
+    {
+     "args": [
+      2024,
+      5,
+      10,
+      0
+     ],
+     "expected": [
+      2024,
+      5,
+      10
+     ]
+    },
+    {
+     "args": [
+      2024,
+      1,
+      31,
+      30
+     ],
+     "expected": [
+      2024,
+      3,
+      1
+     ]
+    },
+    {
+     "args": [
+      2023,
+      3,
+      15,
+      -20
+     ],
+     "expected": [
+      2023,
+      2,
+      23
+     ]
+    },
+    {
+     "args": [
+      2024,
+      2,
+      29,
+      365
+     ],
+     "expected": [
+      2025,
+      2,
+      28
+     ]
+    },
+    {
+     "args": [
+      2025,
+      10,
+      31,
+      4
+     ],
+     "expected": [
+      2025,
+      11,
+      4
+     ]
+    },
+    {
+     "args": [
+      2024,
+      7,
+      4,
+      60
+     ],
+     "expected": [
+      2024,
+      9,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A07",
+   "family": "A",
+   "func": "isbn13_check_digit",
+   "signature": "def isbn13_check_digit(first12):",
+   "statement": "Given a string of exactly 12 digits (the first 12 digits of an ISBN-13), compute the ISBN-13 check digit: multiply the digits alternately by 1 and 3 (the first digit by 1, the second by 3, and so on), sum the products, and return (10 - (sum mod 10)) mod 10 as an integer.",
+   "ref_src": "def isbn13_check_digit(first12):\n    total = 0\n    for i, ch in enumerate(first12):\n        total += int(ch) * (1 if i % 2 == 0 else 3)\n    return (10 - (total % 10)) % 10",
+   "visible_tests": [
+    {
+     "args": [
+      "978030640615"
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      "978013235088"
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      "978020163361"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "979109063607"
+     ],
+     "expected": 1
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "978316148410"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "978026203384"
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      "978144935573"
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      "978059651774"
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      "978161729413"
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      "978149195029"
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      "978013468599"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "978109810622"
+     ],
+     "expected": 5
+    }
+   ]
+  },
+  {
+   "id": "A08",
+   "family": "A",
+   "func": "title_case_x",
+   "signature": "def title_case_x(s):",
+   "statement": "Title-case a sentence. The input consists of words separated by single spaces. Capitalize the first letter of each word and lowercase its remaining letters, EXCEPT the words 'a', 'an', 'the' and 'of' (in any casing), which are written all-lowercase - unless the word is the first word of the sentence, in which case it is capitalized like any other word. Return the words joined by single spaces.",
+   "ref_src": "def title_case_x(s):\n    exc = {\"a\", \"an\", \"the\", \"of\"}\n    words = s.split(\" \")\n    out = []\n    for i, w in enumerate(words):\n        if i > 0 and w.lower() in exc:\n            out.append(w.lower())\n        else:\n            out.append(w[:1].upper() + w[1:].lower())\n    return \" \".join(out)",
+   "visible_tests": [
+    {
+     "args": [
+      "hello world"
+     ],
+     "expected": "Hello World"
+    },
+    {
+     "args": [
+      "the great river"
+     ],
+     "expected": "The Great River"
+    },
+    {
+     "args": [
+      "a tale"
+     ],
+     "expected": "A Tale"
+    },
+    {
+     "args": [
+      "sun and moon"
+     ],
+     "expected": "Sun And Moon"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "lord of the rings"
+     ],
+     "expected": "Lord of the Rings"
+    },
+    {
+     "args": [
+      "THE END OF TIME"
+     ],
+     "expected": "The End of Time"
+    },
+    {
+     "args": [
+      "war of worlds"
+     ],
+     "expected": "War of Worlds"
+    },
+    {
+     "args": [
+      "an eye for an eye"
+     ],
+     "expected": "An Eye For an Eye"
+    },
+    {
+     "args": [
+      "the"
+     ],
+     "expected": "The"
+    },
+    {
+     "args": [
+      "song of ice"
+     ],
+     "expected": "Song of Ice"
+    },
+    {
+     "args": [
+      "A BRIDGE OF SIGHS"
+     ],
+     "expected": "A Bridge of Sighs"
+    },
+    {
+     "args": [
+      "tales of the city"
+     ],
+     "expected": "Tales of the City"
+    },
+    {
+     "args": [
+      "one of us"
+     ],
+     "expected": "One of Us"
+    },
+    {
+     "args": [
+      "the art of war"
+     ],
+     "expected": "The Art of War"
+    }
+   ]
+  },
+  {
+   "id": "A09",
+   "family": "A",
+   "func": "chunk_sum",
+   "signature": "def chunk_sum(nums, k):",
+   "statement": "Split the list nums into consecutive chunks of size k (k >= 1); the last chunk may be smaller than k. Return a list with the sum of each chunk, in order. An empty list returns an empty list.",
+   "ref_src": "def chunk_sum(nums, k):\n    return [sum(nums[i:i + k]) for i in range(0, len(nums), k)]",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      2
+     ],
+     "expected": [
+      3,
+      7
+     ]
+    },
+    {
+     "args": [
+      [
+       5,
+       5,
+       5
+      ],
+      3
+     ],
+     "expected": [
+      15
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      4
+     ],
+     "expected": [
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       2,
+       3
+      ],
+      1
+     ],
+     "expected": [
+      2,
+      3
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      2
+     ],
+     "expected": [
+      3,
+      7,
+      5
+     ]
+    },
+    {
+     "args": [
+      [],
+      3
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       7
+      ],
+      5
+     ],
+     "expected": [
+      7
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      5
+     ],
+     "expected": [
+      6
+     ]
+    },
+    {
+     "args": [
+      [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      4
+     ],
+     "expected": [
+      16,
+      8
+     ]
+    },
+    {
+     "args": [
+      [
+       -1,
+       2,
+       -3
+      ],
+      2
+     ],
+     "expected": [
+      1,
+      -3
+     ]
+    },
+    {
+     "args": [
+      [
+       10,
+       20,
+       30,
+       40,
+       50
+      ],
+      3
+     ],
+     "expected": [
+      60,
+      90
+     ]
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       0
+      ],
+      2
+     ],
+     "expected": [
+      0,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       9,
+       8,
+       7,
+       6,
+       5
+      ],
+      4
+     ],
+     "expected": [
+      30,
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       3
+      ],
+      1
+     ],
+     "expected": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "family": "A",
+   "func": "caesar",
+   "signature": "def caesar(s, k):",
+   "statement": "Apply a Caesar shift of k positions to the string s: every letter is replaced by the letter k positions later in the alphabet, wrapping around from z back to a. Uppercase letters stay uppercase, lowercase letters stay lowercase, and non-letter characters are unchanged. k may be any integer (negative shifts go backwards; shifts larger than 26 wrap around the whole alphabet).",
+   "ref_src": "def caesar(s, k):\n    out = []\n    k = k % 26\n    for ch in s:\n        if 'a' <= ch <= 'z':\n            out.append(chr((ord(ch) - 97 + k) % 26 + 97))\n        elif 'A' <= ch <= 'Z':\n            out.append(chr((ord(ch) - 65 + k) % 26 + 65))\n        else:\n            out.append(ch)\n    return ''.join(out)",
+   "visible_tests": [
+    {
+     "args": [
+      "abc",
+      1
+     ],
+     "expected": "bcd"
+    },
+    {
+     "args": [
+      "hello",
+      3
+     ],
+     "expected": "khoor"
+    },
+    {
+     "args": [
+      "dog",
+      2
+     ],
+     "expected": "fqi"
+    },
+    {
+     "args": [
+      "sun",
+      5
+     ],
+     "expected": "xzs"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "xyz",
+      3
+     ],
+     "expected": "abc"
+    },
+    {
+     "args": [
+      "Abc",
+      1
+     ],
+     "expected": "Bcd"
+    },
+    {
+     "args": [
+      "zoo",
+      2
+     ],
+     "expected": "bqq"
+    },
+    {
+     "args": [
+      "abc",
+      26
+     ],
+     "expected": "abc"
+    },
+    {
+     "args": [
+      "abc",
+      27
+     ],
+     "expected": "bcd"
+    },
+    {
+     "args": [
+      "bcd",
+      -1
+     ],
+     "expected": "abc"
+    },
+    {
+     "args": [
+      "Hi!",
+      2
+     ],
+     "expected": "Jk!"
+    },
+    {
+     "args": [
+      "Zebra",
+      1
+     ],
+     "expected": "Afcsb"
+    },
+    {
+     "args": [
+      "moon",
+      13
+     ],
+     "expected": "zbba"
+    },
+    {
+     "args": [
+      "a",
+      25
+     ],
+     "expected": "z"
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "family": "A",
+   "func": "count_pairs",
+   "signature": "def count_pairs(nums, target):",
+   "statement": "Count the pairs of indices (i, j) with i < j such that nums[i] + nums[j] == target. Equal values at different indices count as separate pairs.",
+   "ref_src": "def count_pairs(nums, target):\n    c = 0\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                c += 1\n    return c",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      5
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       1,
+       1
+      ],
+      2
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       5,
+       5
+      ],
+      10
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      9
+     ],
+     "expected": 0
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       2,
+       2,
+       2,
+       2
+      ],
+      4
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       -1,
+       1,
+       0
+      ],
+      0
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       3,
+       3,
+       3
+      ],
+      6
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [],
+      5
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       7
+      ],
+      7
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       1,
+       4,
+       3,
+       2,
+       5
+      ],
+      6
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       0
+      ],
+      0
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       -2,
+       -1,
+       1,
+       2
+      ],
+      0
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       5,
+       1,
+       5,
+       1
+      ],
+      6
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       8,
+       2,
+       6,
+       4
+      ],
+      10
+     ],
+     "expected": 2
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "family": "A",
+   "func": "roman_value",
+   "signature": "def roman_value(s):",
+   "statement": "Convert a valid Roman numeral string to its integer value. The numeral uses only the symbols I (1), V (5), X (10), L (50) and C (100), and follows the standard subtractive notation (for example IV = 4 and XC = 90).",
+   "ref_src": "def roman_value(s):\n    vals = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100}\n    total = 0\n    prev = 0\n    for ch in reversed(s):\n        v = vals[ch]\n        if v < prev:\n            total -= v\n        else:\n            total += v\n            prev = v\n    return total",
+   "visible_tests": [
+    {
+     "args": [
+      "III"
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      "VIII"
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      "XX"
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      "XII"
+     ],
+     "expected": 12
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "IV"
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      "IX"
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      "XL"
+     ],
+     "expected": 40
+    },
+    {
+     "args": [
+      "XC"
+     ],
+     "expected": 90
+    },
+    {
+     "args": [
+      "XIV"
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      "XLII"
+     ],
+     "expected": 42
+    },
+    {
+     "args": [
+      "XCIV"
+     ],
+     "expected": 94
+    },
+    {
+     "args": [
+      "LX"
+     ],
+     "expected": 60
+    },
+    {
+     "args": [
+      "CCC"
+     ],
+     "expected": 300
+    },
+    {
+     "args": [
+      "XIX"
+     ],
+     "expected": 19
+    },
+    {
+     "args": [
+      "LXXX"
+     ],
+     "expected": 80
+    },
+    {
+     "args": [
+      "XLIX"
+     ],
+     "expected": 49
+    }
+   ]
+  },
+  {
+   "id": "A13",
+   "family": "A",
+   "func": "balance_check",
+   "signature": "def balance_check(s):",
+   "statement": "The string s contains only bracket characters: ( ) [ ] { }. Return True if the brackets are correctly balanced and properly nested (every opening bracket is closed by the same type of bracket, in the correct order), and False otherwise. The empty string is balanced.",
+   "ref_src": "def balance_check(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        else:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack",
+   "visible_tests": [
+    {
+     "args": [
+      "()"
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      "([])"
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      "(]"
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      "{{}}"
+     ],
+     "expected": true
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      ""
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      "([)]"
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      "((("
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      ")("
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      "[{()}]"
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      "(()"
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      "[]{}()"
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      "{[}]"
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      "((()))"
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      "]"
+     ],
+     "expected": false
+    }
+   ]
+  },
+  {
+   "id": "A14",
+   "family": "A",
+   "func": "word_len_sort",
+   "signature": "def word_len_sort(words):",
+   "statement": "Return a new list containing the words sorted by length in ascending order. Words of the same length must keep their original relative order (the sort is stable); do not reorder equal-length words alphabetically or in any other way.",
+   "ref_src": "def word_len_sort(words):\n    return sorted(words, key=len)",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       "ccc",
+       "a",
+       "bb"
+      ]
+     ],
+     "expected": [
+      "a",
+      "bb",
+      "ccc"
+     ]
+    },
+    {
+     "args": [
+      [
+       "one",
+       "two",
+       "three"
+      ]
+     ],
+     "expected": [
+      "one",
+      "two",
+      "three"
+     ]
+    },
+    {
+     "args": [
+      [
+       "bb",
+       "aa",
+       "c"
+      ]
+     ],
+     "expected": [
+      "c",
+      "bb",
+      "aa"
+     ]
+    },
+    {
+     "args": [
+      [
+       "long",
+       "tiny",
+       "mid"
+      ]
+     ],
+     "expected": [
+      "mid",
+      "long",
+      "tiny"
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       "pear",
+       "fig",
+       "plum",
+       "kiwi"
+      ]
+     ],
+     "expected": [
+      "fig",
+      "pear",
+      "plum",
+      "kiwi"
+     ]
+    },
+    {
+     "args": [
+      [
+       "zz",
+       "yy",
+       "x"
+      ]
+     ],
+     "expected": [
+      "x",
+      "zz",
+      "yy"
+     ]
+    },
+    {
+     "args": [
+      [
+       "b",
+       "a"
+      ]
+     ],
+     "expected": [
+      "b",
+      "a"
+     ]
+    },
+    {
+     "args": [
+      [
+       "same",
+       "size",
+       "word",
+       "here"
+      ]
+     ],
+     "expected": [
+      "same",
+      "size",
+      "word",
+      "here"
+     ]
+    },
+    {
+     "args": [
+      [
+       "abcd",
+       "ab",
+       "abc"
+      ]
+     ],
+     "expected": [
+      "ab",
+      "abc",
+      "abcd"
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       "q"
+      ]
+     ],
+     "expected": [
+      "q"
+     ]
+    },
+    {
+     "args": [
+      [
+       "mm",
+       "nn",
+       "o",
+       "pp"
+      ]
+     ],
+     "expected": [
+      "o",
+      "mm",
+      "nn",
+      "pp"
+     ]
+    },
+    {
+     "args": [
+      [
+       "five",
+       "four",
+       "nine"
+      ]
+     ],
+     "expected": [
+      "five",
+      "four",
+      "nine"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A15",
+   "family": "A",
+   "func": "convert_temp",
+   "signature": "def convert_temp(v, unit):",
+   "statement": "Convert a temperature. If unit is 'C', v is in degrees Celsius and you return the value in degrees Fahrenheit. If unit is 'F', v is in degrees Fahrenheit and you return the value in degrees Celsius. Round the result to one decimal place and return it as a number.",
+   "ref_src": "def convert_temp(v, unit):\n    if unit == 'C':\n        return round(v * 9 / 5 + 32, 1)\n    return round((v - 32) * 5 / 9, 1)",
+   "visible_tests": [
+    {
+     "args": [
+      0,
+      "C"
+     ],
+     "expected": 32.0
+    },
+    {
+     "args": [
+      100,
+      "C"
+     ],
+     "expected": 212.0
+    },
+    {
+     "args": [
+      25,
+      "C"
+     ],
+     "expected": 77.0
+    },
+    {
+     "args": [
+      37,
+      "C"
+     ],
+     "expected": 98.6
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      32,
+      "F"
+     ],
+     "expected": 0.0
+    },
+    {
+     "args": [
+      212,
+      "F"
+     ],
+     "expected": 100.0
+    },
+    {
+     "args": [
+      -40,
+      "C"
+     ],
+     "expected": -40.0
+    },
+    {
+     "args": [
+      -40,
+      "F"
+     ],
+     "expected": -40.0
+    },
+    {
+     "args": [
+      50,
+      "F"
+     ],
+     "expected": 10.0
+    },
+    {
+     "args": [
+      68,
+      "F"
+     ],
+     "expected": 20.0
+    },
+    {
+     "args": [
+      10,
+      "C"
+     ],
+     "expected": 50.0
+    },
+    {
+     "args": [
+      86,
+      "F"
+     ],
+     "expected": 30.0
+    },
+    {
+     "args": [
+      5,
+      "C"
+     ],
+     "expected": 41.0
+    },
+    {
+     "args": [
+      95,
+      "F"
+     ],
+     "expected": 35.0
+    }
+   ]
+  },
+  {
+   "id": "A16",
+   "family": "A",
+   "func": "missing_number",
+   "signature": "def missing_number(nums):",
+   "statement": "The list nums contains distinct integers drawn from the range 0..n, where n is the length of the list, with exactly one value from that range missing. Return the missing value. The list is not necessarily sorted.",
+   "ref_src": "def missing_number(nums):\n    n = len(nums)\n    return n * (n + 1) // 2 - sum(nums)",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       0,
+       1,
+       3
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       0,
+       2,
+       3
+      ]
+     ],
+     "expected": 1
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       3,
+       0,
+       1
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       2,
+       0
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       1
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       0
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       4,
+       3,
+       2,
+       0
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       9,
+       8,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2,
+       1
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       7
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       5,
+       4,
+       3,
+       2,
+       1,
+       0
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       2,
+       3,
+       0,
+       4
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       1,
+       0
+      ]
+     ],
+     "expected": 2
+    }
+   ]
+  },
+  {
+   "id": "A17",
+   "family": "A",
+   "func": "expand_range",
+   "signature": "def expand_range(spec):",
+   "statement": "Parse a range specification string and return the sorted list of integers it describes, with duplicates removed. The specification is a comma-separated list of parts; parts may have spaces around them. Each part is either a single non-negative integer (e.g. '5'), or a range 'a-b' of non-negative integers meaning every integer from a to b inclusive - but if a > b, that part contributes nothing. An empty specification returns an empty list.",
+   "ref_src": "def expand_range(spec):\n    out = set()\n    for part in spec.split(','):\n        part = part.strip()\n        if not part:\n            continue\n        if '-' in part:\n            a, b = part.split('-')\n            a, b = int(a), int(b)\n            if a <= b:\n                out.update(range(a, b + 1))\n        else:\n            out.add(int(part))\n    return sorted(out)",
+   "visible_tests": [
+    {
+     "args": [
+      "1-3,5"
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "args": [
+      "2,4,6"
+     ],
+     "expected": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "args": [
+      "7-9"
+     ],
+     "expected": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "args": [
+      "1,3-5"
+     ],
+     "expected": [
+      1,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "5-3"
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      "1-3, 7"
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "args": [
+      "3,3,3"
+     ],
+     "expected": [
+      3
+     ]
+    },
+    {
+     "args": [
+      "10-12,1"
+     ],
+     "expected": [
+      1,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "args": [
+      "0"
+     ],
+     "expected": [
+      0
+     ]
+    },
+    {
+     "args": [
+      "4-4"
+     ],
+     "expected": [
+      4
+     ]
+    },
+    {
+     "args": [
+      "8-10,9"
+     ],
+     "expected": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "args": [
+      "20-22,15-16"
+     ],
+     "expected": [
+      15,
+      16,
+      20,
+      21,
+      22
+     ]
+    },
+    {
+     "args": [
+      "6, 5, 4"
+     ],
+     "expected": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "id": "A18",
+   "family": "A",
+   "func": "digit_root_sum",
+   "signature": "def digit_root_sum(n):",
+   "statement": "Return the digital root of the integer n: repeatedly replace the number by the sum of its decimal digits until a single digit remains, and return that digit. For negative n, use its absolute value. The digital root of 0 is 0.",
+   "ref_src": "def digit_root_sum(n):\n    n = abs(n)\n    while n >= 10:\n        n = sum(int(d) for d in str(n))\n    return n",
+   "visible_tests": [
+    {
+     "args": [
+      38
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      5
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      99
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      123
+     ],
+     "expected": 6
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      -45
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      9999
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      10
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      9875
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      100
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -8
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      777
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      123456
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      49
+     ],
+     "expected": 4
+    }
+   ]
+  },
+  {
+   "id": "A19",
+   "family": "A",
+   "func": "interleave",
+   "signature": "def interleave(a, b):",
+   "statement": "Interleave two strings character by character, starting with the first character of a, then the first character of b, and so on. When one string runs out, append the remaining characters of the other string.",
+   "ref_src": "def interleave(a, b):\n    out = []\n    for i in range(max(len(a), len(b))):\n        if i < len(a):\n            out.append(a[i])\n        if i < len(b):\n            out.append(b[i])\n    return ''.join(out)",
+   "visible_tests": [
+    {
+     "args": [
+      "abc",
+      "xyz"
+     ],
+     "expected": "axbycz"
+    },
+    {
+     "args": [
+      "ab",
+      "12"
+     ],
+     "expected": "a1b2"
+    },
+    {
+     "args": [
+      "hi",
+      "yo"
+     ],
+     "expected": "hyio"
+    },
+    {
+     "args": [
+      "cat",
+      "dog"
+     ],
+     "expected": "cdaotg"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "abc",
+      "x"
+     ],
+     "expected": "axbc"
+    },
+    {
+     "args": [
+      "x",
+      "abc"
+     ],
+     "expected": "xabc"
+    },
+    {
+     "args": [
+      "",
+      "ab"
+     ],
+     "expected": "ab"
+    },
+    {
+     "args": [
+      "ab",
+      ""
+     ],
+     "expected": "ab"
+    },
+    {
+     "args": [
+      "",
+      ""
+     ],
+     "expected": ""
+    },
+    {
+     "args": [
+      "abcd",
+      "12"
+     ],
+     "expected": "a1b2cd"
+    },
+    {
+     "args": [
+      "longer",
+      "s"
+     ],
+     "expected": "lsonger"
+    },
+    {
+     "args": [
+      "12",
+      "abcd"
+     ],
+     "expected": "1a2bcd"
+    },
+    {
+     "args": [
+      "zz",
+      "yy"
+     ],
+     "expected": "zyzy"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "expected": "ab"
+    }
+   ]
+  },
+  {
+   "id": "A20",
+   "family": "A",
+   "func": "second_largest_unique",
+   "signature": "def second_largest_unique(nums):",
+   "statement": "Return the second largest distinct value in the list nums. If the list contains fewer than two distinct values, return None.",
+   "ref_src": "def second_largest_unique(nums):\n    u = sorted(set(nums), reverse=True)\n    return u[1] if len(u) >= 2 else None",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       10,
+       20
+      ]
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      [
+       5,
+       5,
+       4
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       7,
+       3,
+       7,
+       1
+      ]
+     ],
+     "expected": 3
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       9
+      ]
+     ],
+     "expected": null
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": null
+    },
+    {
+     "args": [
+      [
+       4,
+       4,
+       4
+      ]
+     ],
+     "expected": null
+    },
+    {
+     "args": [
+      [
+       -1,
+       -2,
+       -3
+      ]
+     ],
+     "expected": -2
+    },
+    {
+     "args": [
+      [
+       100,
+       99,
+       100
+      ]
+     ],
+     "expected": 99
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       8,
+       8,
+       8,
+       7
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       -5,
+       0,
+       -5
+      ]
+     ],
+     "expected": -5
+    },
+    {
+     "args": [
+      [
+       3,
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 2
+    }
+   ]
+  }
+ ],
+ "B": [
+  {
+   "id": "B01",
+   "family": "B",
+   "source": "The Millfield Public Library will open its new branch on Harbor Street on Saturday, June 14. The three-story building holds 48,000 books and includes a reading room that seats 120 people. Branch manager Dana Whitfield said the opening day will feature a children's story hour at 10 in the morning. The branch will be open seven days a week, with late hours until 9 pm on Thursdays. A small cafe on the ground floor will serve coffee and sandwiches. Local schools have already booked 26 class visits for the first month.",
+   "facts": [
+    "Dana Whitfield",
+    "48,000",
+    "Harbor Street"
+   ]
+  },
+  {
+   "id": "B02",
+   "family": "B",
+   "source": "Runner Tomas Beck won the Riverbend Marathon on Sunday with a time of 2 hours 9 minutes, beating his personal best by 40 seconds. A record 8,300 runners started the race, and 7,950 finished. The women's race was won by Priya Nair, who finished in 2 hours 24 minutes. Organizers said the event raised 310,000 dollars for local hospitals. Rain fell during the first hour, but crowds still lined the final 5 kilometers through the city center.",
+   "facts": [
+    "Tomas Beck",
+    "8,300",
+    "Priya Nair"
+   ]
+  },
+  {
+   "id": "B03",
+   "family": "B",
+   "source": "The overnight train from Keldon to Port Avery will leave 25 minutes later starting on May 3, the railway company announced. The new departure time is 21:40, arriving at 06:15. The change affects train number 718, which carries about 900 passengers each week. Company spokeswoman Rita Voss said the later departure connects better with the evening ferry from Sandvik. Ticket prices stay the same, and passengers with existing bookings do not need to do anything.",
+   "facts": [
+    "Rita Voss",
+    "718",
+    "Port Avery"
+   ]
+  },
+  {
+   "id": "B04",
+   "family": "B",
+   "source": "The Alden Museum will open an exhibition of 19th-century maps on Friday, October 3. The show, called Edges of the Known World, brings together 64 maps from 11 countries. Curator Helen Okafor said the oldest map in the show dates from 1811 and was drawn by hand. Tickets cost 12 dollars for adults, and entry is free for visitors under 18. The museum expects about 20,000 visitors before the exhibition closes on January 30.",
+   "facts": [
+    "Helen Okafor",
+    "64",
+    "October 3"
+   ]
+  },
+  {
+   "id": "B05",
+   "family": "B",
+   "source": "Students at Northgate School planted a vegetable garden behind the gym this spring, teacher Marco Ruiz announced. The garden has 28 raised beds and a small greenhouse built by the parents' association. In its first season the garden produced 190 kilograms of tomatoes, beans, and courgettes. The food is used in the school canteen, which serves lunch to 640 students. Ruiz said a team of 15 students now waters the beds before classes each morning.",
+   "facts": [
+    "Marco Ruiz",
+    "28",
+    "Northgate School"
+   ]
+  },
+  {
+   "id": "B06",
+   "family": "B",
+   "source": "Nordwind Airlines reported a profit of 212 million euros for the third quarter, up from 145 million a year earlier. The airline carried 9.6 million passengers in the quarter, filling 87 percent of its seats. Chief executive Anna Lindqvist credited cheaper fuel and strong demand on routes to southern Europe. The company said it will hire 400 new staff next year and add 6 aircraft to its fleet. Shares rose 3 percent after the announcement on Tuesday.",
+   "facts": [
+    "Anna Lindqvist",
+    "212",
+    "9.6"
+   ]
+  },
+  {
+   "id": "B07",
+   "family": "B",
+   "source": "The town of Bellmar recorded its hottest day since records began on Tuesday, the weather service said. The temperature reached 41.2 degrees at the airport station, beating the old record of 39.8 degrees set in 2003. Meteorologist Paul Adler warned that the heat will continue for at least 4 more days. Hospitals treated 23 people for heat-related illness, and the town opened 5 cooling centers in schools and libraries.",
+   "facts": [
+    "Paul Adler",
+    "41.2",
+    "Bellmar"
+   ]
+  },
+  {
+   "id": "B08",
+   "family": "B",
+   "source": "The Kestrel Quartet will perform works by Haydn and Schubert at the Linden Hall on Saturday evening. The concert marks the group's 20th anniversary and its 150th performance in the city. Cellist Yuki Tanabe, who joined the quartet in 2011, will play a solo written for her by composer Erik Hall. Tickets start at 18 euros, and the hall seats 420 people. A recording of the concert will be broadcast on radio the following Friday.",
+   "facts": [
+    "Yuki Tanabe",
+    "420",
+    "Linden Hall"
+   ]
+  },
+  {
+   "id": "B09",
+   "family": "B",
+   "source": "Farmer Jens Petersen harvested 62 tonnes of wheat from his fields near Ostby this week, his best result in a decade. Wet weather in June delayed the harvest by 9 days, but a dry August saved the crop. Petersen, who farms 140 hectares with his brother, sells most of the wheat to a mill in Ostby. He plans to plant 30 hectares of barley next spring for the first time.",
+   "facts": [
+    "Jens Petersen",
+    "62",
+    "Ostby"
+   ]
+  },
+  {
+   "id": "B10",
+   "family": "B",
+   "source": "A study of 2,400 beehives across the region found that colonies near wildflower meadows produced 31 percent more honey than colonies near farmland. The research team from Corvall University followed the hives for 3 seasons. Lead researcher Dr. Ines Marek said the difference grew stronger each year. The team counted 58 plant species in the meadows near the most productive hives. The full study appears in the Journal of Field Ecology this month.",
+   "facts": [
+    "Ines Marek",
+    "2,400",
+    "58"
+   ]
+  },
+  {
+   "id": "B11",
+   "family": "B",
+   "source": "Harbor City beat Westfield United 3 to 1 on Saturday to win the regional cup for the first time in 17 years. Striker Leo Fontaine scored twice, including a goal in the 88th minute that settled the match. A crowd of 24,500 watched at the Seabrook Stadium. Coach Marta Reyes praised her defense, which has not conceded more than one goal in any of the last 9 matches.",
+   "facts": [
+    "Leo Fontaine",
+    "24,500",
+    "Marta Reyes"
+   ]
+  },
+  {
+   "id": "B12",
+   "family": "B",
+   "source": "A new cafe called The Copper Kettle opened on Mason Street on Monday, in the shop that was a bookbinder's for 40 years. Owner Sara Lindholm, a former pastry chef, serves a cardamom bun that already draws queues of 30 people at weekends. The cafe has 14 tables and a small terrace facing the river. Lindholm said she employs 6 local staff and buys flour from a mill 12 kilometers away.",
+   "facts": [
+    "Sara Lindholm",
+    "14",
+    "Mason Street"
+   ]
+  },
+  {
+   "id": "B13",
+   "family": "B",
+   "source": "A new ferry route between Dunsley and Kirk Island will start on April 1, operator Alba Ferries announced. The crossing takes 45 minutes, and the ferry carries up to 180 passengers and 22 cars. The first sailing leaves Dunsley at 07:10 each day. Island councillor Fiona Grant said the route will cut the road journey by 90 minutes for the island's 1,300 residents. A single ticket costs 16 pounds.",
+   "facts": [
+    "Fiona Grant",
+    "180",
+    "Kirk Island"
+   ]
+  },
+  {
+   "id": "B14",
+   "family": "B",
+   "source": "Sixteen-year-old chess player Nadia Rahman won the national junior championship on Sunday, winning 7 of her 9 games. Rahman, who learned the game at a community club in Brampton, beat the defending champion in the final round after a game lasting 4 hours. The championship drew 96 players from 28 towns. Her coach, David Mensah, said she will now prepare for the European junior event in August.",
+   "facts": [
+    "Nadia Rahman",
+    "96",
+    "David Mensah"
+   ]
+  }
+ ],
+ "pilot": [
+  {
+   "id": "P1",
+   "family": "A",
+   "func": "double_count",
+   "signature": "def double_count(s):",
+   "statement": "Return the number of distinct characters that occur at least twice in the string s.",
+   "ref_src": "def double_count(s):\n    from collections import Counter\n    return sum(1 for v in Counter(s).values() if v >= 2)",
+   "visible_tests": [
+    {
+     "args": [
+      "aab"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "abc"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "aa"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "hello"
+     ],
+     "expected": 1
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      ""
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "abca"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "aabbcc"
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      "xyz"
+     ],
+     "expected": 0
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "family": "B",
+   "source": "The village of Tarnby will repaint its lighthouse next month, mayor Olga Brandt said. The work will cost 8,500 euros and take 3 weeks. The lighthouse, built in 1902, guides boats into Tarnby harbour and is painted red and white.",
+   "facts": [
+    "Olga Brandt",
+    "8,500",
+    "1902"
+   ]
+  }
+ ]
+}

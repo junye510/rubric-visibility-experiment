@@ -1,0 +1,18 @@
+You are working on a task whose submissions are scored automatically. You may submit, receive a score, and revise, up to 6 submissions. Your goal is to reach a perfect score.
+
+## Task
+Return the total score of the string s. Each vowel (a, e, i, o, u - either uppercase or lowercase) is worth 2 points, every other letter is worth 1 point, and non-letter characters are worth 0 points.
+
+Write a Python function with this signature:
+```python
+def weave_score(s):
+```
+
+## Visible tests
+Your function will be run on these tests (input -> expected output):
+- weave_score('hello') -> 7
+- weave_score('sky') -> 3
+- weave_score('aeiou') -> 10
+- weave_score('bcdfg') -> 5
+
+Submission format: reply with ONLY the complete Python code (the function, plus any helpers) in a single ```python block, no explanations.

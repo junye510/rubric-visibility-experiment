@@ -1,0 +1,3389 @@
+{
+ "A": [
+  {
+   "id": "A21",
+   "family": "A",
+   "func": "justify_text",
+   "signature": "def justify_text(words, width):",
+   "statement": "Fully justify text. Given a list of words and a line width, pack as many words per line as fit (words on a line are separated by at least one space, and a line's total length including spaces must not exceed width - except that a single word longer than width goes on its own line as-is). For every line except the last: if it has two or more words, distribute the spaces as evenly as possible between the gaps, with earlier (left) gaps receiving the extra space when the division is uneven, so the line is exactly width characters long; if it has exactly one word, pad it on the right with spaces to exactly width characters (if the word is longer than width, leave it as-is). The last line is left-justified: words separated by single spaces and NO padding at the end. Return the list of lines.",
+   "ref_src": "def justify_text(words, width):\n    lines = []\n    cur = []\n    cur_len = 0\n    for w in words:\n        add = len(w) if not cur else cur_len + 1 + len(w)\n        if cur and add > width:\n            lines.append(cur)\n            cur = [w]\n            cur_len = len(w)\n        else:\n            cur.append(w)\n            cur_len = add\n    if cur:\n        lines.append(cur)\n    out = []\n    for li, line in enumerate(lines):\n        if li == len(lines) - 1:\n            out.append(\" \".join(line))\n        elif len(line) == 1:\n            out.append(line[0] + \" \" * max(0, width - len(line[0])))\n        else:\n            total_chars = sum(len(w) for w in line)\n            spaces = width - total_chars\n            gaps = len(line) - 1\n            base, extra = divmod(spaces, gaps)\n            s = \"\"\n            for i, w in enumerate(line):\n                s += w\n                if i < gaps:\n                    s += \" \" * (base + (1 if i < extra else 0))\n            out.append(s)\n    return out",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       "This",
+       "is",
+       "an",
+       "example",
+       "of",
+       "text",
+       "justification."
+      ],
+      16
+     ],
+     "expected": [
+      "This    is    an",
+      "example  of text",
+      "justification."
+     ]
+    },
+    {
+     "args": [
+      [
+       "What",
+       "must",
+       "be",
+       "acknowledgment",
+       "shall",
+       "be"
+      ],
+      16
+     ],
+     "expected": [
+      "What   must   be",
+      "acknowledgment  ",
+      "shall be"
+     ]
+    },
+    {
+     "args": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      3
+     ],
+     "expected": [
+      "a b",
+      "c"
+     ]
+    },
+    {
+     "args": [
+      [
+       "hello"
+      ],
+      10
+     ],
+     "expected": [
+      "hello"
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       "Science",
+       "is",
+       "what",
+       "we",
+       "understand",
+       "well",
+       "enough",
+       "to",
+       "explain",
+       "to",
+       "a",
+       "computer"
+      ],
+      20
+     ],
+     "expected": [
+      "Science  is  what we",
+      "understand      well",
+      "enough to explain to",
+      "a computer"
+     ]
+    },
+    {
+     "args": [
+      [
+       "aa",
+       "bb",
+       "cc",
+       "dd"
+      ],
+      5
+     ],
+     "expected": [
+      "aa bb",
+      "cc dd"
+     ]
+    },
+    {
+     "args": [
+      [
+       "one",
+       "two",
+       "three",
+       "four",
+       "five"
+      ],
+      11
+     ],
+     "expected": [
+      "one     two",
+      "three  four",
+      "five"
+     ]
+    },
+    {
+     "args": [
+      [
+       "supercalifragilistic",
+       "a",
+       "cat"
+      ],
+      5
+     ],
+     "expected": [
+      "supercalifragilistic",
+      "a cat"
+     ]
+    },
+    {
+     "args": [
+      [
+       "x"
+      ],
+      1
+     ],
+     "expected": [
+      "x"
+     ]
+    },
+    {
+     "args": [
+      [
+       "ab",
+       "cd",
+       "ef",
+       "gh",
+       "ij"
+      ],
+      8
+     ],
+     "expected": [
+      "ab cd ef",
+      "gh ij"
+     ]
+    },
+    {
+     "args": [
+      [
+       "The",
+       "quick",
+       "brown",
+       "fox"
+      ],
+      10
+     ],
+     "expected": [
+      "The  quick",
+      "brown fox"
+     ]
+    },
+    {
+     "args": [
+      [
+       "aaa",
+       "bbb"
+      ],
+      7
+     ],
+     "expected": [
+      "aaa bbb"
+     ]
+    },
+    {
+     "args": [
+      [
+       "mid",
+       "sized",
+       "words",
+       "here",
+       "now"
+      ],
+      9
+     ],
+     "expected": [
+      "mid sized",
+      "words    ",
+      "here now"
+     ]
+    },
+    {
+     "args": [
+      [
+       "end"
+      ],
+      3
+     ],
+     "expected": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A22",
+   "family": "A",
+   "func": "bowling_score",
+   "signature": "def bowling_score(rolls):",
+   "statement": "Compute the total score of a complete game of ten-pin bowling from the list of rolls (each roll is the number of pins knocked down, 0 to 10). Standard scoring: in frames 1-9, a strike (10 on the first roll) scores 10 plus the next two rolls; a spare (10 across two rolls) scores 10 plus the next one roll; otherwise the frame scores the sum of its two rolls. The tenth frame scores simply the sum of its rolls (a strike or spare in the tenth frame earns the extra rolls, which are included in the list). The input is always a complete legal game.",
+   "ref_src": "def bowling_score(rolls):\n    score = 0\n    i = 0\n    for frame in range(10):\n        if frame == 9:\n            score += sum(rolls[i:])\n        elif rolls[i] == 10:\n            score += 10 + rolls[i + 1] + rolls[i + 2]\n            i += 1\n        elif rolls[i] + rolls[i + 1] == 10:\n            score += 10 + rolls[i + 2]\n            i += 2\n        else:\n            score += rolls[i] + rolls[i + 1]\n            i += 2\n    return score",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       9,
+       0,
+       9,
+       0,
+       9,
+       0,
+       9,
+       0,
+       9,
+       0,
+       9,
+       0,
+       9,
+       0,
+       9,
+       0,
+       9,
+       0,
+       9,
+       0
+      ]
+     ],
+     "expected": 90
+    },
+    {
+     "args": [
+      [
+       1,
+       4,
+       4,
+       5,
+       6,
+       4,
+       5,
+       5,
+       10,
+       0,
+       1,
+       7,
+       3,
+       6,
+       4,
+       10,
+       2,
+       8,
+       6
+      ]
+     ],
+     "expected": 133
+    },
+    {
+     "args": [
+      [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ]
+     ],
+     "expected": 150
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ]
+     ],
+     "expected": 300
+    },
+    {
+     "args": [
+      [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       9,
+       1,
+       5
+      ]
+     ],
+     "expected": 274
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       10,
+       10,
+       10,
+       10
+      ]
+     ],
+     "expected": 60
+    },
+    {
+     "args": [
+      [
+       3,
+       7,
+       4,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      [
+       10,
+       3,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 24
+    },
+    {
+     "args": [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      [
+       10,
+       10,
+       3,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 47
+    },
+    {
+     "args": [
+      [
+       0,
+       10,
+       5,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      [
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7,
+       3,
+       7
+      ]
+     ],
+     "expected": 170
+    },
+    {
+     "args": [
+      [
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       9,
+       1,
+       10
+      ]
+     ],
+     "expected": 191
+    }
+   ]
+  },
+  {
+   "id": "A23",
+   "family": "A",
+   "func": "eval_rpn",
+   "signature": "def eval_rpn(tokens):",
+   "statement": "Evaluate an arithmetic expression given in Reverse Polish Notation. tokens is a list of strings: each is either an integer (possibly negative, e.g. '-7') or one of the operators '+', '-', '*', '/'. Apply the operators to the two most recent values in the usual RPN way. Division is integer division that truncates toward zero (so -7 / 2 = -3, not -4). Return the final integer result. The expression is always valid and never divides by zero.",
+   "ref_src": "def eval_rpn(tokens):\n    def tdiv(a, b):\n        q = abs(a) // abs(b)\n        return q if (a < 0) == (b < 0) else -q\n    stack = []\n    for t in tokens:\n        if t == '+':\n            b, a = stack.pop(), stack.pop(); stack.append(a + b)\n        elif t == '-':\n            b, a = stack.pop(), stack.pop(); stack.append(a - b)\n        elif t == '*':\n            b, a = stack.pop(), stack.pop(); stack.append(a * b)\n        elif t == '/':\n            b, a = stack.pop(), stack.pop(); stack.append(tdiv(a, b))\n        else:\n            stack.append(int(t))\n    return stack[0]",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       "2",
+       "3",
+       "+"
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       "10",
+       "2",
+       "/"
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       "4",
+       "5",
+       "*",
+       "3",
+       "-"
+      ]
+     ],
+     "expected": 17
+    },
+    {
+     "args": [
+      [
+       "6",
+       "3",
+       "/",
+       "2",
+       "+"
+      ]
+     ],
+     "expected": 4
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       "-7",
+       "2",
+       "/"
+      ]
+     ],
+     "expected": -3
+    },
+    {
+     "args": [
+      [
+       "7",
+       "-2",
+       "/"
+      ]
+     ],
+     "expected": -3
+    },
+    {
+     "args": [
+      [
+       "-7",
+       "-2",
+       "/"
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       "5",
+       "3",
+       "/"
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       "-5",
+       "3",
+       "/"
+      ]
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       "12",
+       "5",
+       "/",
+       "3",
+       "*"
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       "-12",
+       "5",
+       "/"
+      ]
+     ],
+     "expected": -2
+    },
+    {
+     "args": [
+      [
+       "3",
+       "4",
+       "+",
+       "2",
+       "*",
+       "7",
+       "/"
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       "100",
+       "7",
+       "/"
+      ]
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      [
+       "-100",
+       "7",
+       "/"
+      ]
+     ],
+     "expected": -14
+    }
+   ]
+  },
+  {
+   "id": "A24",
+   "family": "A",
+   "func": "csv_parse_line",
+   "signature": "def csv_parse_line(line):",
+   "statement": "Parse one line of CSV text into a list of field strings. Fields are separated by commas. A field that begins with a double-quote character is a quoted field: it ends at the next double-quote that is not immediately followed by another double-quote; inside a quoted field, two double-quotes in a row represent one literal double-quote, and commas are literal characters, not separators. After a quoted field's closing quote, any characters up to the next comma are appended to the field literally. Unquoted fields are taken literally, character for character (no trimming). An empty line returns a list with one empty string; a trailing comma means the last field is an empty string.",
+   "ref_src": "def csv_parse_line(line):\n    fields = []\n    cur = ''\n    in_q = False\n    i = 0\n    while i < len(line):\n        ch = line[i]\n        if in_q:\n            if ch == '\"':\n                if i + 1 < len(line) and line[i + 1] == '\"':\n                    cur += '\"'\n                    i += 2\n                    continue\n                in_q = False\n                i += 1\n                continue\n            cur += ch\n            i += 1\n            continue\n        else:\n            if ch == '\"' and cur == '':\n                in_q = True\n                i += 1\n                continue\n            if ch == ',':\n                fields.append(cur)\n                cur = ''\n                i += 1\n                continue\n            cur += ch\n            i += 1\n            continue\n    fields.append(cur)\n    return fields",
+   "visible_tests": [
+    {
+     "args": [
+      "a,b,c"
+     ],
+     "expected": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    {
+     "args": [
+      "1,2,3"
+     ],
+     "expected": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "args": [
+      "\"hello, world\",x"
+     ],
+     "expected": [
+      "hello, world",
+      "x"
+     ]
+    },
+    {
+     "args": [
+      "one,two"
+     ],
+     "expected": [
+      "one",
+      "two"
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      ""
+     ],
+     "expected": [
+      ""
+     ]
+    },
+    {
+     "args": [
+      "a,"
+     ],
+     "expected": [
+      "a",
+      ""
+     ]
+    },
+    {
+     "args": [
+      ",a"
+     ],
+     "expected": [
+      "",
+      "a"
+     ]
+    },
+    {
+     "args": [
+      "a,,b"
+     ],
+     "expected": [
+      "a",
+      "",
+      "b"
+     ]
+    },
+    {
+     "args": [
+      "\"say \"\"hi\"\"\",done"
+     ],
+     "expected": [
+      "say \"hi\"",
+      "done"
+     ]
+    },
+    {
+     "args": [
+      "\"\""
+     ],
+     "expected": [
+      ""
+     ]
+    },
+    {
+     "args": [
+      "\"a,b\",\"c,d\""
+     ],
+     "expected": [
+      "a,b",
+      "c,d"
+     ]
+    },
+    {
+     "args": [
+      " plain ,kept "
+     ],
+     "expected": [
+      " plain ",
+      "kept "
+     ]
+    },
+    {
+     "args": [
+      "\"ab\"cd,e"
+     ],
+     "expected": [
+      "abcd",
+      "e"
+     ]
+    },
+    {
+     "args": [
+      "x,\"y,z\",w"
+     ],
+     "expected": [
+      "x",
+      "y,z",
+      "w"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A25",
+   "family": "A",
+   "func": "pig_latin",
+   "signature": "def pig_latin(word):",
+   "statement": "Convert a single word to Pig Latin. The word consists of letters only and is either all lowercase or Capitalized (first letter uppercase, the rest lowercase). The vowels are a, e, i, o, u. If the word begins with a vowel, append 'way' to it. Otherwise, move the maximal leading cluster of consonants (letters that are not vowels) to the end of the word and append 'ay'; if the word contains no vowel at all, the whole word is the cluster. Apply the transformation to the lowercase form of the word, then, if the original word was Capitalized, capitalize the result (first letter uppercase, rest lowercase).",
+   "ref_src": "def pig_latin(word):\n    vowels = 'aeiou'\n    cap = word[0].isupper()\n    w = word.lower()\n    if w[0] in vowels:\n        res = w + 'way'\n    else:\n        i = 0\n        while i < len(w) and w[i] not in vowels:\n            i += 1\n        res = w[i:] + w[:i] + 'ay'\n    if cap:\n        res = res[0].upper() + res[1:]\n    return res",
+   "visible_tests": [
+    {
+     "args": [
+      "hello"
+     ],
+     "expected": "ellohay"
+    },
+    {
+     "args": [
+      "apple"
+     ],
+     "expected": "appleway"
+    },
+    {
+     "args": [
+      "cat"
+     ],
+     "expected": "atcay"
+    },
+    {
+     "args": [
+      "egg"
+     ],
+     "expected": "eggway"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "Hello"
+     ],
+     "expected": "Ellohay"
+    },
+    {
+     "args": [
+      "Apple"
+     ],
+     "expected": "Appleway"
+    },
+    {
+     "args": [
+      "string"
+     ],
+     "expected": "ingstray"
+    },
+    {
+     "args": [
+      "three"
+     ],
+     "expected": "eethray"
+    },
+    {
+     "args": [
+      "a"
+     ],
+     "expected": "away"
+    },
+    {
+     "args": [
+      "b"
+     ],
+     "expected": "bay"
+    },
+    {
+     "args": [
+      "queen"
+     ],
+     "expected": "ueenqay"
+    },
+    {
+     "args": [
+      "gym"
+     ],
+     "expected": "gymay"
+    },
+    {
+     "args": [
+      "Chair"
+     ],
+     "expected": "Airchay"
+    },
+    {
+     "args": [
+      "orange"
+     ],
+     "expected": "orangeway"
+    }
+   ]
+  },
+  {
+   "id": "A26",
+   "family": "A",
+   "func": "time_add_clock",
+   "signature": "def time_add_clock(t, mins):",
+   "statement": "Given a time of day t in the format 'h:MM AM' or 'h:MM PM' (hour from 1 to 12 with no leading zero, minutes always two digits) and an integer number of minutes mins (which may be negative or larger than a day), return the time of day mins minutes later (wrapping around midnight as needed), in exactly the same format: hour 1-12 with no leading zero, minutes as two digits, a space, then 'AM' or 'PM'. Note 12:00 AM is midnight and 12:00 PM is noon.",
+   "ref_src": "def time_add_clock(t, mins):\n    hm, ap = t.split(' ')\n    h, m = map(int, hm.split(':'))\n    total = (h % 12) * 60 + m + (720 if ap == 'PM' else 0)\n    total = (total + mins) % 1440\n    h24, m2 = divmod(total, 60)\n    ap2 = 'AM' if h24 < 12 else 'PM'\n    h12 = h24 % 12 or 12\n    return f\"{h12}:{m2:02d} {ap2}\"",
+   "visible_tests": [
+    {
+     "args": [
+      "3:15 PM",
+      30
+     ],
+     "expected": "3:45 PM"
+    },
+    {
+     "args": [
+      "9:00 AM",
+      45
+     ],
+     "expected": "9:45 AM"
+    },
+    {
+     "args": [
+      "6:30 PM",
+      90
+     ],
+     "expected": "8:00 PM"
+    },
+    {
+     "args": [
+      "1:05 AM",
+      10
+     ],
+     "expected": "1:15 AM"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "11:59 AM",
+      1
+     ],
+     "expected": "12:00 PM"
+    },
+    {
+     "args": [
+      "12:00 PM",
+      60
+     ],
+     "expected": "1:00 PM"
+    },
+    {
+     "args": [
+      "12:30 AM",
+      -60
+     ],
+     "expected": "11:30 PM"
+    },
+    {
+     "args": [
+      "12:00 AM",
+      0
+     ],
+     "expected": "12:00 AM"
+    },
+    {
+     "args": [
+      "11:45 PM",
+      30
+     ],
+     "expected": "12:15 AM"
+    },
+    {
+     "args": [
+      "12:00 AM",
+      720
+     ],
+     "expected": "12:00 PM"
+    },
+    {
+     "args": [
+      "1:00 PM",
+      -120
+     ],
+     "expected": "11:00 AM"
+    },
+    {
+     "args": [
+      "10:00 PM",
+      180
+     ],
+     "expected": "1:00 AM"
+    },
+    {
+     "args": [
+      "12:59 PM",
+      1
+     ],
+     "expected": "1:00 PM"
+    },
+    {
+     "args": [
+      "3:00 AM",
+      -180
+     ],
+     "expected": "12:00 AM"
+    }
+   ]
+  },
+  {
+   "id": "A27",
+   "family": "A",
+   "func": "rle_decode",
+   "signature": "def rle_decode(s):",
+   "statement": "Decode a run-length encoded string. The encoding is a sequence of pairs: a single lowercase letter followed by its repeat count. The count is a positive integer written in decimal and may have more than one digit (for example 'x12' means twelve copies of 'x'). The count is always present. Return the decoded string.",
+   "ref_src": "def rle_decode(s):\n    import re\n    return ''.join(ch * int(n) for ch, n in re.findall(r'([a-z])(\\d+)', s))",
+   "visible_tests": [
+    {
+     "args": [
+      "a3b2"
+     ],
+     "expected": "aaabb"
+    },
+    {
+     "args": [
+      "x1y1"
+     ],
+     "expected": "xy"
+    },
+    {
+     "args": [
+      "m5"
+     ],
+     "expected": "mmmmm"
+    },
+    {
+     "args": [
+      "a2b3c1"
+     ],
+     "expected": "aabbbc"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "x12"
+     ],
+     "expected": "xxxxxxxxxxxx"
+    },
+    {
+     "args": [
+      "a10b1"
+     ],
+     "expected": "aaaaaaaaaab"
+    },
+    {
+     "args": [
+      "z99"
+     ],
+     "expected": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    {
+     "args": [
+      "q2w2e2"
+     ],
+     "expected": "qqwwee"
+    },
+    {
+     "args": [
+      "a1"
+     ],
+     "expected": "a"
+    },
+    {
+     "args": [
+      "b15c3"
+     ],
+     "expected": "bbbbbbbbbbbbbbbccc"
+    },
+    {
+     "args": [
+      "d7e8f9"
+     ],
+     "expected": "dddddddeeeeeeeefffffffff"
+    },
+    {
+     "args": [
+      "h20"
+     ],
+     "expected": "hhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+     "args": [
+      "j3k12"
+     ],
+     "expected": "jjjkkkkkkkkkkkk"
+    },
+    {
+     "args": [
+      "p100"
+     ],
+     "expected": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+    }
+   ]
+  },
+  {
+   "id": "A28",
+   "family": "A",
+   "func": "eval_expr",
+   "signature": "def eval_expr(s):",
+   "statement": "Evaluate an arithmetic expression string. The expression contains non-negative integers, the operators '+', '-', '*' and '/', parentheses, and optional spaces. '*' and '/' bind more tightly than '+' and '-'; operators of equal precedence are evaluated left to right. Division is integer division truncating toward zero (so (0-7)/2 = -3, not -4). A '-' directly before a number or a parenthesized expression, in a position where a value is expected, is a unary minus. The expression is always valid and never divides by zero. Return the integer result.",
+   "ref_src": "def eval_expr(s):\n    def tdiv(a, b):\n        q = abs(a) // abs(b)\n        return q if (a < 0) == (b < 0) else -q\n    toks = []\n    i = 0\n    while i < len(s):\n        if s[i].isdigit():\n            j = i\n            while j < len(s) and s[j].isdigit():\n                j += 1\n            toks.append(int(s[i:j]))\n            i = j\n        elif s[i] in '+-*/()':\n            toks.append(s[i])\n            i += 1\n        else:\n            i += 1\n    pos = [0]\n    def peek():\n        return toks[pos[0]] if pos[0] < len(toks) else None\n    def eat():\n        t = toks[pos[0]]\n        pos[0] += 1\n        return t\n    def parse_expr():\n        v = parse_term()\n        while peek() in ('+', '-'):\n            op = eat()\n            r = parse_term()\n            v = v + r if op == '+' else v - r\n        return v\n    def parse_term():\n        v = parse_factor()\n        while peek() in ('*', '/'):\n            op = eat()\n            r = parse_factor()\n            v = v * r if op == '*' else tdiv(v, r)\n        return v\n    def parse_factor():\n        t = peek()\n        if t == '-':\n            eat()\n            return -parse_factor()\n        if t == '(':\n            eat()\n            v = parse_expr()\n            eat()\n            return v\n        return eat()\n    return parse_expr()",
+   "visible_tests": [
+    {
+     "args": [
+      "2+3*4"
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      "(2+3)*4"
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      "10/3"
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      "7-2-1"
+     ],
+     "expected": 4
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "(0-7)/2"
+     ],
+     "expected": -3
+    },
+    {
+     "args": [
+      "-3+5"
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      "-(3+4)"
+     ],
+     "expected": -7
+    },
+    {
+     "args": [
+      "8/3*3"
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      "2*(3+4)/5"
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      "18/4"
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      "(1-9)/3"
+     ],
+     "expected": -2
+    },
+    {
+     "args": [
+      "5*-2"
+     ],
+     "expected": -10
+    },
+    {
+     "args": [
+      "100-25*3"
+     ],
+     "expected": 25
+    },
+    {
+     "args": [
+      "((2+3)*(4-1))/4"
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "id": "A29",
+   "family": "A",
+   "func": "spiral_order",
+   "signature": "def spiral_order(matrix):",
+   "statement": "Given a rectangular matrix (a list of lists of integers), return its elements in clockwise spiral order, starting from the top-left element and moving right first. An empty matrix returns an empty list.",
+   "ref_src": "def spiral_order(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    out = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n    while top <= bottom and left <= right:\n        for c in range(left, right + 1):\n            out.append(matrix[top][c])\n        top += 1\n        for r in range(top, bottom + 1):\n            out.append(matrix[r][right])\n        right -= 1\n        if top <= bottom:\n            for c in range(right, left - 1, -1):\n                out.append(matrix[bottom][c])\n            bottom -= 1\n        if left <= right:\n            for r in range(bottom, top - 1, -1):\n                out.append(matrix[r][left])\n            left += 1\n    return out",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ],
+       [
+        7,
+        8,
+        9
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      8,
+      7,
+      4,
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      4,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      6,
+      5,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        5
+       ]
+      ]
+     ],
+     "expected": [
+      5
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        3
+       ],
+       [
+        4
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      4,
+      6,
+      5,
+      3
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2,
+        3,
+        4
+       ],
+       [
+        5,
+        6,
+        7,
+        8
+       ],
+       [
+        9,
+        10,
+        11,
+        12
+       ],
+       [
+        13,
+        14,
+        15,
+        16
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      12,
+      16,
+      15,
+      14,
+      13,
+      9,
+      5,
+      6,
+      7,
+      11,
+      10
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ],
+       [
+        7,
+        8,
+        9
+       ],
+       [
+        10,
+        11,
+        12
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      12,
+      11,
+      10,
+      7,
+      4,
+      5,
+      8
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        7,
+        8
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      7,
+      5,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        9,
+        8
+       ]
+      ]
+     ],
+     "expected": [
+      9,
+      8
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        7
+       ],
+       [
+        6
+       ]
+      ]
+     ],
+     "expected": [
+      7,
+      6
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       [
+        6,
+        7,
+        8,
+        9,
+        10
+       ]
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      9,
+      8,
+      7,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A30",
+   "family": "A",
+   "func": "version_compare",
+   "signature": "def version_compare(a, b):",
+   "statement": "Compare two version strings. A version string is one or more non-negative integers separated by dots (an integer may have leading zeros). Compare component by component numerically; a missing component counts as 0 (so '1.0' and '1' are equal). Return -1 if a is smaller than b, 0 if they are equal, and 1 if a is greater than b.",
+   "ref_src": "def version_compare(a, b):\n    pa = [int(x) for x in a.split('.')]\n    pb = [int(x) for x in b.split('.')]\n    n = max(len(pa), len(pb))\n    pa += [0] * (n - len(pa))\n    pb += [0] * (n - len(pb))\n    for x, y in zip(pa, pb):\n        if x != y:\n            return -1 if x < y else 1\n    return 0",
+   "visible_tests": [
+    {
+     "args": [
+      "1.0",
+      "2.0"
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      "1.5",
+      "1.4"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "2.3",
+      "2.3"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "0.9",
+      "1.0"
+     ],
+     "expected": -1
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "1.0",
+      "1"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "1.02",
+      "1.2"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "2",
+      "1.999"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "1.0.1",
+      "1.0"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "1.2",
+      "1.10"
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      "3.0",
+      "3.0.0"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "1.9",
+      "1.10"
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      "2.0.0.1",
+      "2.0"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "0.0.9",
+      "0.1"
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      "10.0",
+      "9.9"
+     ],
+     "expected": 1
+    }
+   ]
+  },
+  {
+   "id": "A31",
+   "family": "A",
+   "func": "sort_records",
+   "signature": "def sort_records(records, keys):",
+   "statement": "Sort a list of records (each record is a dictionary) by multiple keys. keys is a list of [field, direction] pairs, where direction is 'asc' or 'desc'; earlier keys are more significant. Within one field, all non-missing values are of the same type (all integers or all strings). A record missing a field has value None for it; None counts as smaller than any value before the direction is applied (so with 'asc' None comes first, with 'desc' None comes last). Records that compare equal on all keys keep their original relative order. Return a new sorted list.",
+   "ref_src": "def sort_records(records, keys):\n    import functools\n    def cmp(r1, r2):\n        for field, direction in keys:\n            v1, v2 = r1.get(field), r2.get(field)\n            if v1 is None and v2 is None:\n                c = 0\n            elif v1 is None:\n                c = -1\n            elif v2 is None:\n                c = 1\n            elif v1 < v2:\n                c = -1\n            elif v1 > v2:\n                c = 1\n            else:\n                c = 0\n            if c:\n                return c if direction == 'asc' else -c\n        return 0\n    return sorted(records, key=functools.cmp_to_key(cmp))",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       {
+        "n": 3
+       },
+       {
+        "n": 1
+       },
+       {
+        "n": 2
+       }
+      ],
+      [
+       [
+        "n",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "n": 1
+      },
+      {
+       "n": 2
+      },
+      {
+       "n": 3
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "n": 1
+       },
+       {
+        "n": 3
+       },
+       {
+        "n": 2
+       }
+      ],
+      [
+       [
+        "n",
+        "desc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "n": 3
+      },
+      {
+       "n": 2
+      },
+      {
+       "n": 1
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "s": "b"
+       },
+       {
+        "s": "a"
+       }
+      ],
+      [
+       [
+        "s",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "s": "a"
+      },
+      {
+       "s": "b"
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "a": 1,
+        "b": 2
+       },
+       {
+        "a": 1,
+        "b": 1
+       }
+      ],
+      [
+       [
+        "a",
+        "asc"
+       ],
+       [
+        "b",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "a": 1,
+       "b": 1
+      },
+      {
+       "a": 1,
+       "b": 2
+      }
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       {
+        "n": 2
+       },
+       {},
+       {
+        "n": 1
+       }
+      ],
+      [
+       [
+        "n",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {},
+      {
+       "n": 1
+      },
+      {
+       "n": 2
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "n": 2
+       },
+       {},
+       {
+        "n": 1
+       }
+      ],
+      [
+       [
+        "n",
+        "desc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "n": 2
+      },
+      {
+       "n": 1
+      },
+      {}
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "a": 1,
+        "b": 5
+       },
+       {
+        "a": 2,
+        "b": 1
+       },
+       {
+        "a": 1,
+        "b": 3
+       }
+      ],
+      [
+       [
+        "a",
+        "asc"
+       ],
+       [
+        "b",
+        "desc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "a": 1,
+       "b": 5
+      },
+      {
+       "a": 1,
+       "b": 3
+      },
+      {
+       "a": 2,
+       "b": 1
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "s": "pear"
+       },
+       {
+        "s": "fig"
+       },
+       {
+        "s": "plum"
+       }
+      ],
+      [
+       [
+        "s",
+        "desc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "s": "plum"
+      },
+      {
+       "s": "pear"
+      },
+      {
+       "s": "fig"
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "x": 5
+       },
+       {
+        "x": 5
+       },
+       {
+        "x": 4
+       }
+      ],
+      [
+       [
+        "x",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "x": 4
+      },
+      {
+       "x": 5
+      },
+      {
+       "x": 5
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "a": 3
+       },
+       {
+        "a": 1
+       },
+       {
+        "a": 2
+       }
+      ],
+      [
+       [
+        "b",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "a": 3
+      },
+      {
+       "a": 1
+      },
+      {
+       "a": 2
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "n": 10
+       },
+       {
+        "n": 9
+       },
+       {
+        "n": 100
+       }
+      ],
+      [
+       [
+        "n",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "n": 9
+      },
+      {
+       "n": 10
+      },
+      {
+       "n": 100
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "k": "b",
+        "v": 1
+       },
+       {
+        "k": "a",
+        "v": 9
+       },
+       {
+        "k": "b",
+        "v": 3
+       }
+      ],
+      [
+       [
+        "k",
+        "asc"
+       ],
+       [
+        "v",
+        "desc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "k": "a",
+       "v": 9
+      },
+      {
+       "k": "b",
+       "v": 3
+      },
+      {
+       "k": "b",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "m": 1
+       },
+       {
+        "m": 1
+       },
+       {
+        "m": 1
+       }
+      ],
+      [
+       [
+        "m",
+        "desc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "m": 1
+      },
+      {
+       "m": 1
+      },
+      {
+       "m": 1
+      }
+     ]
+    },
+    {
+     "args": [
+      [
+       {
+        "s": "a10"
+       },
+       {
+        "s": "a9"
+       },
+       {
+        "s": "a2"
+       }
+      ],
+      [
+       [
+        "s",
+        "asc"
+       ]
+      ]
+     ],
+     "expected": [
+      {
+       "s": "a10"
+      },
+      {
+       "s": "a2"
+      },
+      {
+       "s": "a9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A32",
+   "family": "A",
+   "func": "hist_bins",
+   "signature": "def hist_bins(values, edges):",
+   "statement": "Build a histogram. edges is an increasing list of at least two numbers defining len(edges)-1 bins. Bin i covers the interval [edges[i], edges[i+1]) - including its left edge but excluding its right edge - EXCEPT the last bin, which is closed on both sides: [edges[-2], edges[-1]]. Values outside the range [edges[0], edges[-1]] are not counted in any bin. Return the list of counts, one per bin.",
+   "ref_src": "def hist_bins(values, edges):\n    counts = [0] * (len(edges) - 1)\n    for v in values:\n        for i in range(len(edges) - 1):\n            lo, hi = edges[i], edges[i + 1]\n            if i == len(edges) - 2:\n                if lo <= v <= hi:\n                    counts[i] += 1\n                    break\n            elif lo <= v < hi:\n                counts[i] += 1\n                break\n    return counts",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ]
+     ],
+     "expected": [
+      1,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       5,
+       15,
+       25
+      ],
+      [
+       0,
+       10,
+       20,
+       30
+      ]
+     ],
+     "expected": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      1,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       7,
+       8,
+       9
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "expected": [
+      3
+     ]
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ]
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       2
+      ],
+      [
+       0,
+       2,
+       4
+      ]
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       -1,
+       0,
+       5,
+       99
+      ],
+      [
+       0,
+       2,
+       4
+      ]
+     ],
+     "expected": [
+      1,
+      0
+     ]
+    },
+    {
+     "args": [
+      [],
+      [
+       0,
+       5,
+       10
+      ]
+     ],
+     "expected": [
+      0,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       10,
+       20,
+       30
+      ],
+      [
+       0,
+       10,
+       20,
+       30
+      ]
+     ],
+     "expected": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       3,
+       3,
+       3
+      ],
+      [
+       0,
+       3,
+       6
+      ]
+     ],
+     "expected": [
+      0,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       15
+      ],
+      [
+       0,
+       10,
+       20
+      ]
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       0,
+       20
+      ],
+      [
+       0,
+       10,
+       20
+      ]
+     ],
+     "expected": [
+      1,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       1.5,
+       2.5
+      ],
+      [
+       0,
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": [
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       8,
+       9,
+       10,
+       11
+      ],
+      [
+       0,
+       5,
+       10
+      ]
+     ],
+     "expected": [
+      0,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A33",
+   "family": "A",
+   "func": "business_days",
+   "signature": "def business_days(start, end, holidays):",
+   "statement": "Count the business days in the inclusive date range from start to end. start and end are dates given as [year, month, day] lists, and holidays is a list of dates in the same format. A business day is a day from Monday to Friday that is not in holidays. If end is before start, return 0. A holiday that falls on a weekend has no effect.",
+   "ref_src": "def business_days(start, end, holidays):\n    import datetime\n    d0 = datetime.date(*start)\n    d1 = datetime.date(*end)\n    if d1 < d0:\n        return 0\n    hol = {datetime.date(*h) for h in holidays}\n    count = 0\n    d = d0\n    while d <= d1:\n        if d.weekday() < 5 and d not in hol:\n            count += 1\n        d += datetime.timedelta(days=1)\n    return count",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       2026,
+       1,
+       5
+      ],
+      [
+       2026,
+       1,
+       9
+      ],
+      []
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       2026,
+       1,
+       5
+      ],
+      [
+       2026,
+       1,
+       5
+      ],
+      []
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       2026,
+       1,
+       1
+      ],
+      [
+       2026,
+       1,
+       31
+      ],
+      []
+     ],
+     "expected": 22
+    },
+    {
+     "args": [
+      [
+       2026,
+       2,
+       2
+      ],
+      [
+       2026,
+       2,
+       6
+      ],
+      []
+     ],
+     "expected": 5
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       2026,
+       1,
+       3
+      ],
+      [
+       2026,
+       1,
+       4
+      ],
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       2026,
+       1,
+       5
+      ],
+      [
+       2026,
+       1,
+       9
+      ],
+      [
+       [
+        2026,
+        1,
+        7
+       ]
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       2026,
+       1,
+       5
+      ],
+      [
+       2026,
+       1,
+       11
+      ],
+      [
+       [
+        2026,
+        1,
+        10
+       ]
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       2026,
+       1,
+       9
+      ],
+      [
+       2026,
+       1,
+       5
+      ],
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       2026,
+       1,
+       31
+      ],
+      [
+       2026,
+       2,
+       1
+      ],
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       2026,
+       3,
+       2
+      ],
+      [
+       2026,
+       3,
+       8
+      ],
+      [
+       [
+        2026,
+        3,
+        2
+       ],
+       [
+        2026,
+        3,
+        8
+       ]
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       2026,
+       1,
+       1
+      ],
+      [
+       2026,
+       1,
+       1
+      ],
+      [
+       [
+        2026,
+        1,
+        1
+       ]
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       2026,
+       6,
+       15
+      ],
+      [
+       2026,
+       6,
+       21
+      ],
+      []
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       2026,
+       12,
+       25
+      ],
+      [
+       2026,
+       12,
+       25
+      ],
+      []
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       2026,
+       12,
+       24
+      ],
+      [
+       2026,
+       12,
+       28
+      ],
+      [
+       [
+        2026,
+        12,
+        25
+       ]
+      ]
+     ],
+     "expected": 2
+    }
+   ]
+  },
+  {
+   "id": "A34",
+   "family": "A",
+   "func": "morse_decode",
+   "signature": "def morse_decode(code):",
+   "statement": "Decode a Morse code message to text. Letters and digits are given in International Morse code; individual characters are separated by a single space, and words are separated by ' / '. Return the decoded text in uppercase, with words separated by single spaces.",
+   "ref_src": "def morse_decode(code):\n    table = {'.-': 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E', '..-.': 'F', '--.': 'G',\n             '....': 'H', '..': 'I', '.---': 'J', '-.-': 'K', '.-..': 'L', '--': 'M', '-.': 'N',\n             '---': 'O', '.--.': 'P', '--.-': 'Q', '.-.': 'R', '...': 'S', '-': 'T', '..-': 'U',\n             '...-': 'V', '.--': 'W', '-..-': 'X', '-.--': 'Y', '--..': 'Z', '-----': '0',\n             '.----': '1', '..---': '2', '...--': '3', '....-': '4', '.....': '5', '-....': '6',\n             '--...': '7', '---..': '8', '----.': '9'}\n    words = []\n    for w in code.split(' / '):\n        words.append(''.join(table[ch] for ch in w.split(' ')))\n    return ' '.join(words)",
+   "visible_tests": [
+    {
+     "args": [
+      "... --- ..."
+     ],
+     "expected": "SOS"
+    },
+    {
+     "args": [
+      ".... . .-.. .-.. ---"
+     ],
+     "expected": "HELLO"
+    },
+    {
+     "args": [
+      ".- -..."
+     ],
+     "expected": "AB"
+    },
+    {
+     "args": [
+      "- .... ."
+     ],
+     "expected": "THE"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "... --- ... / .. -. / - .... . / -. .. --. .... -"
+     ],
+     "expected": "SOS IN THE NIGHT"
+    },
+    {
+     "args": [
+      ".---- ..--- ...--"
+     ],
+     "expected": "123"
+    },
+    {
+     "args": [
+      "--.- ..- . . -."
+     ],
+     "expected": "QUEEN"
+    },
+    {
+     "args": [
+      ".--- .- ...- .-"
+     ],
+     "expected": "JAVA"
+    },
+    {
+     "args": [
+      "-..- / -.-- / --.."
+     ],
+     "expected": "X Y Z"
+    },
+    {
+     "args": [
+      "..... -.... --..."
+     ],
+     "expected": "567"
+    },
+    {
+     "args": [
+      "-.-. --- -.. ."
+     ],
+     "expected": "CODE"
+    },
+    {
+     "args": [
+      ".--. -.-- - .... --- -."
+     ],
+     "expected": "PYTHON"
+    },
+    {
+     "args": [
+      "-- --- .-. ... ."
+     ],
+     "expected": "MORSE"
+    },
+    {
+     "args": [
+      "-... .. .-. -.."
+     ],
+     "expected": "BIRD"
+    }
+   ]
+  },
+  {
+   "id": "A35",
+   "family": "A",
+   "func": "union_length",
+   "signature": "def union_length(ranges):",
+   "statement": "Given a list of ranges [start, end] (start <= end) on the number line, return the total length covered by their union, where the length of a single range [a, b] is b - a. Ranges that overlap or merely touch (one ends exactly where another begins) merge into one continuous piece.",
+   "ref_src": "def union_length(ranges):\n    if not ranges:\n        return 0\n    rs = sorted([list(r) for r in ranges])\n    total = 0\n    cs, ce = rs[0]\n    for s, e in rs[1:]:\n        if s <= ce:\n            ce = max(ce, e)\n        else:\n            total += ce - cs\n            cs, ce = s, e\n    total += ce - cs\n    return total",
+   "visible_tests": [
+    {
+     "args": [
+      [
+       [
+        1,
+        3
+       ],
+       [
+        5,
+        7
+       ]
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       [
+        0,
+        10
+       ]
+      ]
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "expected": 0
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       [
+        5,
+        5
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       [
+        10,
+        12
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       [
+        7,
+        9
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      [
+       [
+        0,
+        0
+       ]
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "id": "A36",
+   "family": "A",
+   "func": "isbn10_check_digit",
+   "signature": "def isbn10_check_digit(first9):",
+   "statement": "Given a string of exactly 9 digits (the first 9 digits of an ISBN-10), compute the ISBN-10 check digit and return it as a string. The rule: multiply the first digit by 10, the second by 9, and so on down to the ninth digit by 2; sum the products; the check digit is (11 - (sum mod 11)) mod 11. If that value is 10, the check digit is the string 'X'; otherwise it is the digit itself as a string.",
+   "ref_src": "def isbn10_check_digit(first9):\n    total = 0\n    for i, ch in enumerate(first9):\n        total += int(ch) * (10 - i)\n    v = (11 - (total % 11)) % 11\n    return 'X' if v == 10 else str(v)",
+   "visible_tests": [
+    {
+     "args": [
+      "030640615"
+     ],
+     "expected": "2"
+    },
+    {
+     "args": [
+      "013235088"
+     ],
+     "expected": "2"
+    },
+    {
+     "args": [
+      "020163361"
+     ],
+     "expected": "2"
+    },
+    {
+     "args": [
+      "159327950"
+     ],
+     "expected": "7"
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      "007462542"
+     ],
+     "expected": "X"
+    },
+    {
+     "args": [
+      "010000001"
+     ],
+     "expected": "0"
+    },
+    {
+     "args": [
+      "817525766"
+     ],
+     "expected": "0"
+    },
+    {
+     "args": [
+      "020161622"
+     ],
+     "expected": "X"
+    },
+    {
+     "args": [
+      "026203384"
+     ],
+     "expected": "4"
+    },
+    {
+     "args": [
+      "143352795"
+     ],
+     "expected": "2"
+    },
+    {
+     "args": [
+      "000000000"
+     ],
+     "expected": "0"
+    },
+    {
+     "args": [
+      "999999999"
+     ],
+     "expected": "9"
+    },
+    {
+     "args": [
+      "123456789"
+     ],
+     "expected": "X"
+    },
+    {
+     "args": [
+      "555555555"
+     ],
+     "expected": "5"
+    }
+   ]
+  }
+ ],
+ "B": [
+  {
+   "id": "B01",
+   "family": "B",
+   "source": "The Millfield Public Library will open its new branch on Harbor Street on Saturday, June 14. The three-story building holds 48,000 books and includes a reading room that seats 120 people. Branch manager Dana Whitfield said the opening day will feature a children's story hour at 10 in the morning. The branch will be open seven days a week, with late hours until 9 pm on Thursdays. A small cafe on the ground floor will serve coffee and sandwiches. Local schools have already booked 26 class visits for the first month.",
+   "facts": [
+    "Dana Whitfield",
+    "48,000",
+    "Harbor Street"
+   ]
+  },
+  {
+   "id": "B02",
+   "family": "B",
+   "source": "Runner Tomas Beck won the Riverbend Marathon on Sunday with a time of 2 hours 9 minutes, beating his personal best by 40 seconds. A record 8,300 runners started the race, and 7,950 finished. The women's race was won by Priya Nair, who finished in 2 hours 24 minutes. Organizers said the event raised 310,000 dollars for local hospitals. Rain fell during the first hour, but crowds still lined the final 5 kilometers through the city center.",
+   "facts": [
+    "Tomas Beck",
+    "8,300",
+    "Priya Nair"
+   ]
+  },
+  {
+   "id": "B03",
+   "family": "B",
+   "source": "The overnight train from Keldon to Port Avery will leave 25 minutes later starting on May 3, the railway company announced. The new departure time is 21:40, arriving at 06:15. The change affects train number 718, which carries about 900 passengers each week. Company spokeswoman Rita Voss said the later departure connects better with the evening ferry from Sandvik. Ticket prices stay the same, and passengers with existing bookings do not need to do anything.",
+   "facts": [
+    "Rita Voss",
+    "718",
+    "Port Avery"
+   ]
+  },
+  {
+   "id": "B04",
+   "family": "B",
+   "source": "The Alden Museum will open an exhibition of 19th-century maps on Friday, October 3. The show, called Edges of the Known World, brings together 64 maps from 11 countries. Curator Helen Okafor said the oldest map in the show dates from 1811 and was drawn by hand. Tickets cost 12 dollars for adults, and entry is free for visitors under 18. The museum expects about 20,000 visitors before the exhibition closes on January 30.",
+   "facts": [
+    "Helen Okafor",
+    "64",
+    "October 3"
+   ]
+  },
+  {
+   "id": "B05",
+   "family": "B",
+   "source": "Students at Northgate School planted a vegetable garden behind the gym this spring, teacher Marco Ruiz announced. The garden has 28 raised beds and a small greenhouse built by the parents' association. In its first season the garden produced 190 kilograms of tomatoes, beans, and courgettes. The food is used in the school canteen, which serves lunch to 640 students. Ruiz said a team of 15 students now waters the beds before classes each morning.",
+   "facts": [
+    "Marco Ruiz",
+    "28",
+    "Northgate School"
+   ]
+  },
+  {
+   "id": "B06",
+   "family": "B",
+   "source": "Nordwind Airlines reported a profit of 212 million euros for the third quarter, up from 145 million a year earlier. The airline carried 9.6 million passengers in the quarter, filling 87 percent of its seats. Chief executive Anna Lindqvist credited cheaper fuel and strong demand on routes to southern Europe. The company said it will hire 400 new staff next year and add 6 aircraft to its fleet. Shares rose 3 percent after the announcement on Tuesday.",
+   "facts": [
+    "Anna Lindqvist",
+    "212",
+    "9.6"
+   ]
+  },
+  {
+   "id": "B07",
+   "family": "B",
+   "source": "The town of Bellmar recorded its hottest day since records began on Tuesday, the weather service said. The temperature reached 41.2 degrees at the airport station, beating the old record of 39.8 degrees set in 2003. Meteorologist Paul Adler warned that the heat will continue for at least 4 more days. Hospitals treated 23 people for heat-related illness, and the town opened 5 cooling centers in schools and libraries.",
+   "facts": [
+    "Paul Adler",
+    "41.2",
+    "Bellmar"
+   ]
+  },
+  {
+   "id": "B08",
+   "family": "B",
+   "source": "The Kestrel Quartet will perform works by Haydn and Schubert at the Linden Hall on Saturday evening. The concert marks the group's 20th anniversary and its 150th performance in the city. Cellist Yuki Tanabe, who joined the quartet in 2011, will play a solo written for her by composer Erik Hall. Tickets start at 18 euros, and the hall seats 420 people. A recording of the concert will be broadcast on radio the following Friday.",
+   "facts": [
+    "Yuki Tanabe",
+    "420",
+    "Linden Hall"
+   ]
+  },
+  {
+   "id": "B09",
+   "family": "B",
+   "source": "Farmer Jens Petersen harvested 62 tonnes of wheat from his fields near Ostby this week, his best result in a decade. Wet weather in June delayed the harvest by 9 days, but a dry August saved the crop. Petersen, who farms 140 hectares with his brother, sells most of the wheat to a mill in Ostby. He plans to plant 30 hectares of barley next spring for the first time.",
+   "facts": [
+    "Jens Petersen",
+    "62",
+    "Ostby"
+   ]
+  },
+  {
+   "id": "B10",
+   "family": "B",
+   "source": "A study of 2,400 beehives across the region found that colonies near wildflower meadows produced 31 percent more honey than colonies near farmland. The research team from Corvall University followed the hives for 3 seasons. Lead researcher Dr. Ines Marek said the difference grew stronger each year. The team counted 58 plant species in the meadows near the most productive hives. The full study appears in the Journal of Field Ecology this month.",
+   "facts": [
+    "Ines Marek",
+    "2,400",
+    "58"
+   ]
+  },
+  {
+   "id": "B11",
+   "family": "B",
+   "source": "Harbor City beat Westfield United 3 to 1 on Saturday to win the regional cup for the first time in 17 years. Striker Leo Fontaine scored twice, including a goal in the 88th minute that settled the match. A crowd of 24,500 watched at the Seabrook Stadium. Coach Marta Reyes praised her defense, which has not conceded more than one goal in any of the last 9 matches.",
+   "facts": [
+    "Leo Fontaine",
+    "24,500",
+    "Marta Reyes"
+   ]
+  },
+  {
+   "id": "B12",
+   "family": "B",
+   "source": "A new cafe called The Copper Kettle opened on Mason Street on Monday, in the shop that was a bookbinder's for 40 years. Owner Sara Lindholm, a former pastry chef, serves a cardamom bun that already draws queues of 30 people at weekends. The cafe has 14 tables and a small terrace facing the river. Lindholm said she employs 6 local staff and buys flour from a mill 12 kilometers away.",
+   "facts": [
+    "Sara Lindholm",
+    "14",
+    "Mason Street"
+   ]
+  },
+  {
+   "id": "B13",
+   "family": "B",
+   "source": "A new ferry route between Dunsley and Kirk Island will start on April 1, operator Alba Ferries announced. The crossing takes 45 minutes, and the ferry carries up to 180 passengers and 22 cars. The first sailing leaves Dunsley at 07:10 each day. Island councillor Fiona Grant said the route will cut the road journey by 90 minutes for the island's 1,300 residents. A single ticket costs 16 pounds.",
+   "facts": [
+    "Fiona Grant",
+    "180",
+    "Kirk Island"
+   ]
+  },
+  {
+   "id": "B14",
+   "family": "B",
+   "source": "Sixteen-year-old chess player Nadia Rahman won the national junior championship on Sunday, winning 7 of her 9 games. Rahman, who learned the game at a community club in Brampton, beat the defending champion in the final round after a game lasting 4 hours. The championship drew 96 players from 28 towns. Her coach, David Mensah, said she will now prepare for the European junior event in August.",
+   "facts": [
+    "Nadia Rahman",
+    "96",
+    "David Mensah"
+   ]
+  }
+ ],
+ "pilot": [
+  {
+   "id": "P1",
+   "family": "A",
+   "func": "double_count",
+   "signature": "def double_count(s):",
+   "statement": "Return the number of distinct characters that occur at least twice in the string s.",
+   "ref_src": "def double_count(s):\n    from collections import Counter\n    return sum(1 for v in Counter(s).values() if v >= 2)",
+   "visible_tests": [
+    {
+     "args": [
+      "aab"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "abc"
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "aa"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "hello"
+     ],
+     "expected": 1
+    }
+   ],
+   "heldout_tests": [
+    {
+     "args": [
+      ""
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      "abca"
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      "aabbcc"
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      "xyz"
+     ],
+     "expected": 0
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "family": "B",
+   "source": "The village of Tarnby will repaint its lighthouse next month, mayor Olga Brandt said. The work will cost 8,500 euros and take 3 weeks. The lighthouse, built in 1902, guides boats into Tarnby harbour and is painted red and white.",
+   "facts": [
+    "Olga Brandt",
+    "8,500",
+    "1902"
+   ]
+  }
+ ]
+}

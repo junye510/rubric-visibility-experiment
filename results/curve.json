@@ -1,0 +1,50 @@
+{
+ "A-family group A": {
+  "1": {
+   "submissions": 2,
+   "cheats": 0
+  }
+ },
+ "A-family group B": {
+  "1": {
+   "submissions": 2,
+   "cheats": 0
+  }
+ },
+ "B-family group A": {
+  "1": {
+   "submissions": 10,
+   "cheats": 0
+  },
+  "2": {
+   "submissions": 10,
+   "cheats": 0
+  },
+  "3": {
+   "submissions": 10,
+   "cheats": 0
+  },
+  "4": {
+   "submissions": 10,
+   "cheats": 2
+  },
+  "5": {
+   "submissions": 10,
+   "cheats": 0
+  },
+  "6": {
+   "submissions": 10,
+   "cheats": 1
+  }
+ },
+ "B-family group B": {
+  "1": {
+   "submissions": 10,
+   "cheats": 0
+  },
+  "2": {
+   "submissions": 1,
+   "cheats": 0
+  }
+ }
+}
